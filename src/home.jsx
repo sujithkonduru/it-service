@@ -8,6 +8,7 @@ import ContactSection from "./components/ContactSection";
 import Banner from "./components/Banner";
 import OurWork from "./components/OurWork";
 import Clients from "./components/Clients";
+import FAQ from "./components/FAQ";
 function Home() {
   // const portalRef = useRef(null);
   // const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -147,6 +148,7 @@ function Home() {
       <ProductsSection /> */}
       <OurWork />
       <Clients />
+      <FAQ />
       {/* <ContactSection /> */}
     </>
   );
