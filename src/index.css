@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-space: "Space Grotesk", sans-serif;
+}
+
+@import "tailwindcss";
+
+@theme {
+    --font-display: "Inter", sans-serif;
+}
+
+/* Your custom CSS goes below */
+@theme {
+    --font-space: "Space Grotesk", sans-serif;
+}
+
+@theme {
+    --font-sora: "Sora", sans-serif;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+}
