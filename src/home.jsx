@@ -6,6 +6,7 @@ import EnergyTransition from "./components/EnergyTransition";
 import ServicesSection from "./components/ServicesSection";
 import ContactSection from "./components/ContactSection";
 import Banner from "./components/Banner";
+import OurWork from "./components/OurWork";
 function Home() {
   // const portalRef = useRef(null);
   // const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -140,10 +141,11 @@ function Home() {
         </div>
       </section> */}
       <Banner />
-      <EnergyTransition />
+      {/* <EnergyTransition />
       <ServicesSection />
-      <ProductsSection />
-      <ContactSection />
+      <ProductsSection /> */}
+      <OurWork />
+      {/* <ContactSection /> */}
     </>
   );
 }

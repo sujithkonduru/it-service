@@ -18,7 +18,7 @@ export default function Banner() {
                     style={{
                         fontFamily: "'Inter Tight', Inter, sans-serif",
                         background:
-                            "linear-gradient(180deg,#55a8fc 0%,#4f9bfb 20%,#4688f3 45%,#3d77e4 65%,#3466d0 85%,#2d5abd 100%)",
+                            "linear-gradient(180deg,#55a8fc 0%,#4f9bfb 20%,#4688f3 45%,#3d77e4 65%,#3466d0 85%,#2B53B4 100%)",
                     }}
                 >
                     {/* side glows */}
@@ -26,7 +26,7 @@ export default function Banner() {
                         className="absolute inset-0 pointer-events-none"
                         style={{
                             background:
-                                "radial-gradient(ellipse 45% 70% at 100% 15%,rgba(90,190,255,.55),transparent 100%), radial-gradient(ellipse 45% 70% at 0% 100%,rgba(20,40,140,.35),transparent 100%)",
+                                "radial-gradient(ellipse 45% 70% at 100% 15%,#2B53B4,transparent 100%), radial-gradient(ellipse 45% 70% at 0% 100%,rgba(20,40,140,.35),transparent 100%)",
                         }}
                     />
 
@@ -51,10 +51,10 @@ export default function Banner() {
                         {/* heading */}
                         <h1 className="font-space text-5xl sm:text-7xl lg:text-[6.8rem] font-medium leading-[1.1] tracking-[-0.02em]">
                             <motion.span className="block" {...fadeUp(0.2)}>
-                                Engineering
+                                Turning ideas into
                             </motion.span>
                             <motion.span className="block" {...fadeUp(0.35)}>
-                                what's next.
+                                intelligence
                             </motion.span>
                         </h1>
 
