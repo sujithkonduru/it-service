@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, Layers, Menu, X } from "lucide-react";
-
+import logo1 from '../assets/navbar/logo1.png'
+import logo2 from '../assets/navbar/logo2.png'
 const links = [
     ["Home", "#home"],
     ["Services", "#services"],
@@ -106,10 +107,9 @@ export default function Navbar() {
                             className="flex items-center gap-3"
                         >
                             <span
-                                className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors ${scrolled ? "bg-blue-50" : "bg-white"
-                                    }`}
+                                className={`flex h-11 w-11 items-center justify-cente transition-colors `}
                             >
-                                <Layers size={22} className="text-[#2f6fe4]" />
+                               {scrolled ?   <img className="w-11 h-11" src={logo2} alt="error" />:  <img className="w-11 h-11" src={logo1} alt="error" /> } 
                             </span>
                             <span
                                 className={`text-lg font-semibold tracking-tight transition-colors ${scrolled ? "text-gray-900" : "text-white"
