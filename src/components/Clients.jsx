@@ -118,7 +118,7 @@ export default function Clients() {
                 className="bg-white"
                 style={{ fontFamily: "'Inter Tight', Inter, sans-serif" }}
             >
-                <div className="relative overflow-hidden bg-gradient-to-tr from-[#2B53B4] via-[#2B53B4] to-[#48a2f8] pb-10 pt-14 text-center text-white">
+                <div className="relative overflow-hidden bg-gradient-to-tr from-[#2B53B4] via-[#2B53B4] to-[#48a2f8] pb-[80px] pt-[80px] text-center text-white">
                     {/* faint square grid */}
                     <div
                         className="pointer-events-none absolute inset-0"

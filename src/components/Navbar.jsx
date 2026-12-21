@@ -31,7 +31,7 @@ export default function Navbar() {
     // white background on scroll + highlight the section on screen
     useEffect(() => {
         const onScroll = () => {
-            setScrolled(window.scrollY > 130);
+            setScrolled(window.scrollY > 90);
 
             let current = "#home";
             links.forEach(([, href]) => {

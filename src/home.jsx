@@ -1,10 +1,10 @@
 
 import { useEffect, useRef, useState } from "react";
-import ITUniverse from "./components/ITUniverse";
-import ProductsSection from "./components/ProductsSection";
-import EnergyTransition from "./components/EnergyTransition";
-import ServicesSection from "./components/ServicesSection";
-import ContactSection from "./components/ContactSection";
+// import ITUniverse from "./components/ITUniverse";
+// import ProductsSection from "./components/ProductsSection";
+// import EnergyTransition from "./components/EnergyTransition";
+// import ServicesSection from "./components/ServicesSection";
+// import ContactSection from "./components/ContactSection";
 import Banner from "./components/Banner";
 import OurWork from "./components/OurWork";
 import Clients from "./components/Clients";
