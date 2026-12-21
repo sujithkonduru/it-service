@@ -8,7 +8,6 @@ const socials = [
     { name: "Instagram", icon: "fa-instagram", href: "#" },
     { name: "Facebook", icon: "fa-facebook-f", href: "#" },
     { name: "X", icon: "fa-x-twitter", href: "#" },
-    { name: "YouTube", icon: "fa-youtube", href: "#" },
 ];
 
 const buttonLink = "#contact"; // or "mailto:your@email.com"
