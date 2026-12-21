@@ -29,7 +29,6 @@ const faqs = [
     },
 ];
 
-// fade up when it comes on screen (on refresh or on scroll)
 const reveal = (delay = 0) => ({
     initial: { opacity: 0, y: 40 },
     whileInView: { opacity: 1, y: 0 },
