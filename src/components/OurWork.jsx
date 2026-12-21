@@ -36,7 +36,7 @@ const reveal = (delay = 0) => ({
 function OurWork() {
     return (
         <MotionConfig reducedMotion="user">
-            <section className='bg-white py-[60px] px-[70px]'>
+            <section className='bg-white py-[80px] px-[70px]'>
                 <div className='flex flex-col justify-center items-center'>
                     <motion.div {...reveal()} className='flex justify-center items-center gap-2 py-2 pl-3 pr-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-medium'>
                         <div className='w-[35px] h-[35px] bg-gradient-to-r from-[#2B53B4] to-[#55B1FC] rounded-full
@@ -53,7 +53,7 @@ function OurWork() {
                 </div>
 
                 {/* four step cards */}
-                <div className='mt-13 mx-auto max-w-[1440px] grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
+                <div className='mt-13 mx-auto max-w-[1400px] grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
                     {steps.map(({ icon: Icon, title, text }, i) => (
                         <motion.div key={title} {...reveal(i * 0.15)} className='h-full'>
                             <motion.div
