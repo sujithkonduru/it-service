@@ -265,7 +265,7 @@ export default function ProductsSection() {
             </span>
           </div>
 
-          <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
+          <h2 className="text-4xl w-full font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
             Software built
             <span className="block text-white/40">
               for real-world impact.

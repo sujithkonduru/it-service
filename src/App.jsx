@@ -15,7 +15,7 @@ function App() {
         <Route path='/' element={<Home />} />
         <Route path='/test' element={<ServicesSection />} />
       </Routes>
-      <Footer />
+
     </BrowserRouter>
   )
 }

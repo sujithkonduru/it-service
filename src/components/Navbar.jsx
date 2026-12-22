@@ -1,9 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MotionConfig, motion } from "motion/react";
-import { ArrowUpRight, Layers, Menu, X } from "lucide-react";
-import logo1 from '../assets/navbar/logo1.png'
-import logo2 from '../assets/navbar/logo2.png'
-const links = [
+import { useEffect, useState } from "react";
+import {
+    AnimatePresence,
+    MotionConfig,
+    motion,
+    useMotionValueEvent,
+    useScroll,
+    useSpring,
+} from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+const LINKS = [
     ["Home", "#home"],
     ["Services", "#services"],
     ["Products", "#products"],
@@ -11,219 +16,248 @@ const links = [
     ["Contact", "#contact"],
 ];
 
-// Contact is shown as the button on the right
-const menuLinks = links.slice(0, -1);
+// Entrance animation: children appear one after another
+const list = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } },
+};
 
-// fade in from the top, "delay" controls the order
-const dropIn = (delay) => ({
-    initial: { opacity: 0, y: -20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-});
+const item = {
+    hidden: { opacity: 0, y: -16 },
+    show: {
+        opacity: 1,
+        y: 0,
+        transition: { type: "spring", stiffness: 300, damping: 20 },
+    },
+};
+
+const word = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.045, delayChildren: 0.2 } },
+};
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [active, setActive] = useState("#home");
+    const [hovered, setHovered] = useState(null);
     const [open, setOpen] = useState(false);
-    const [slider, setSlider] = useState({ left: 0, width: 0 });
-    const listRef = useRef(null);
-    const itemRefs = useRef({});
 
-    // white background on scroll + highlight the section on screen
+    const { scrollY, scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+    // Updates the compact style and the highlighted link
+    const syncWithScroll = (y) => {
+        setScrolled(y > 40);
+
+        let current = "#home";
+        for (const [, href] of LINKS) {
+            const section = document.querySelector(href);
+            if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                current = href;
+            }
+        }
+
+        // A short last section may never reach the line above
+        const atBottom =
+            y > 0 && window.innerHeight + y >= document.documentElement.scrollHeight - 2;
+        setActive(atBottom ? LINKS[LINKS.length - 1][1] : current);
+    };
+
+    // Covers a refresh in the middle of the page
     useEffect(() => {
-        const onScroll = () => {
-            setScrolled(window.scrollY > 90);
-
-            let current = "#home";
-            links.forEach(([, href]) => {
-                const el = document.querySelector(href);
-                if (el && el.getBoundingClientRect().top <= 120) current = href;
-            });
-
-            const atBottom =
-                window.scrollY > 0 &&
-                window.innerHeight + window.scrollY >=
-                document.documentElement.scrollHeight - 2;
-            if (atBottom && document.querySelector("#contact")) current = "#contact";
-
-            setActive(current);
-        };
-
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
+        syncWithScroll(window.scrollY);
     }, []);
 
-    // move the blue slider under the active link
-    useLayoutEffect(() => {
-        const move = () => {
-            const el = itemRefs.current[active];
-            setSlider(
-                el
-                    ? { left: el.offsetLeft, width: el.offsetWidth }
-                    : { left: 0, width: 0 }
-            );
-        };
+    useMotionValueEvent(scrollY, "change", (y) => {
+        const previous = scrollY.getPrevious() ?? 0;
 
-        move();
-        const observer = new ResizeObserver(move);
-        observer.observe(listRef.current);
-        return () => observer.disconnect();
-    }, [active]);
+        // Hide when scrolling down, show when scrolling up
+        if (y < 150) setHidden(false);
+        else if (Math.abs(y - previous) > 4) setHidden(y > previous);
 
-    // mobile menu: close with Esc and stop page scrolling behind it
+        syncWithScroll(y);
+    });
+
+    // Escape closes the mobile menu
     useEffect(() => {
-        if (!open) return;
         const onKey = (e) => e.key === "Escape" && setOpen(false);
-        document.body.style.overflow = "hidden";
         window.addEventListener("keydown", onKey);
-        return () => {
-            document.body.style.overflow = "";
-            window.removeEventListener("keydown", onKey);
-        };
-    }, [open]);
-
-    const go = (href) => {
-        setActive(href);
-        setOpen(false);
-    };
+        return () => window.removeEventListener("keydown", onKey);
+    }, []);
 
     return (
         <MotionConfig reducedMotion="user">
-            <div style={{ fontFamily: "'Inter Tight', Inter, sans-serif" }}>
-                <motion.header
-                    initial={{ y: -100 }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${scrolled ? "bg-white py-3 shadow-md" : "bg-transparent py-3"
+            {/* <nav className="relative z-20 flex items-center justify-between border-b border-white/10 bg-[#0B0B0D]/80 px-6 py-5 backdrop-blur-md md:px-12 lg:px-20">
+                      <a href="#home" className="flex flex-col">
+                        <span className="text-2xl font-extrabold tracking-tight text-[#EB5C29]">
+                          Stackenzo
+                        </span>
+                        <span className="text-[9px] tracking-[4px] text-zinc-400">
+                          IT DEPARTMENT
+                        </span>
+                      </a>
+            
+                      <div className="hidden items-center gap-8 md:flex">
+                        {[
+                          ["Home", "#home"],
+                          ["Services", "#services"],
+                          ["Products", "#products"],
+                          ["Clients", "#clients"],
+                          ["Contact", "#contact"],
+                        ].map(([label, href]) => (
+                          <a
+                            key={label}
+                            href={href}
+                            className="text-sm text-zinc-300 transition-colors duration-300 hover:text-[#EB5C29]"
+                          >
+                            {label}
+                          </a>
+                        ))}
+                      </div>
+            
+                      <a
+                        href="#contact"
+                        className="rounded-md border border-[#EB5C29]/50 px-4 py-2 text-sm transition-all duration-300 hover:bg-[#EB5C29] hover:text-white"
+                      >
+                        Let's talk ↗
+                      </a>
+                    </nav> */}
+
+            {/* Scroll progress line */}
+            <motion.div
+                style={{ scaleX: progress }}
+                className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#EB5C29] to-amber-400"
+            />
+
+            <motion.header
+                layoutRoot
+                initial={{ y: -100, opacity: 0 }}
+                animate={{ y: hidden && !open ? "-130%" : 0, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 220, damping: 26 }}
+                onFocusCapture={() => setHidden(false)}
+                className="fixed inset-x-0 top-0 z-50 text-white"
+            >
+                <nav
+                    className={`mx-auto flex items-center justify-between border backdrop-blur-md transition-all duration-500 ${scrolled
+                        ? "mt-3 max-w-[min(64rem,calc(100%-1.5rem))] rounded-2xl border-[#EB5C29]/25 bg-[#0B0B0D]/85 px-5 py-3 shadow-xl shadow-[#EB5C29]/10"
+                        : "mt-0 max-w-full rounded-none border-transparent border-b-white/10 bg-[#0B0B0D]/80 px-6 py-5 md:px-12 lg:px-20"
                         }`}
                 >
-                    <nav className="mx-auto flex w-full items-center justify-between px-4 lg:w-[95%] lg:px-0">
-                        {/* logo */}
-                        <motion.a
-                            {...dropIn(0.2)}
-                            href="#home"
-                            onClick={() => go("#home")}
-                            className="flex items-center gap-3"
-                        >
-                            <span
-                                className={`flex h-11 w-11 items-center justify-cente transition-colors `}
-                            >
-                               {scrolled ?   <img className="w-11 h-11" src={logo2} alt="error" />:  <img className="w-11 h-11" src={logo1} alt="error" /> } 
-                            </span>
-                            <span
-                                className={`text-lg font-semibold tracking-tight transition-colors ${scrolled ? "text-gray-900" : "text-white"
-                                    }`}
-                            >
-                                STACKENZO IT
-                            </span>
-                        </motion.a>
-
-                        {/* desktop links with slider */}
-                        <motion.ul
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            ref={listRef}
-                            className={`relative hidden items-center rounded-full p-1 lg:flex ${scrolled ? "bg-gray-100" : "bg-white"
-                                }`}
-                        >
-                            <span
-                                aria-hidden="true"
-                                className="absolute bottom-1 flex justity-center items-center top-1 rounded-full bg-gradient-to-b from-[#4a90f5] to-[#2455c3] transition-all duration-500 ease-out"
-                                style={slider}
-                            />
-                            {menuLinks.map(([name, href], i) => (
-                                <motion.li
-                                    key={href}
-                                    ref={(el) => (itemRefs.current[href] = el)}
-                                    {...dropIn(0.5 + i * 0.1)}
-                                >
-                                    <a
-                                        href={href}
-                                        onClick={() => go(href)}
-                                        className={`relative z-10 block rounded-full px-7 py-2.5 text-[0.95rem] font-medium transition-colors duration-300 ${active === href
-                                            ? "text-white"
-                                            : "text-gray-700 hover:text-[#2f6fe4]"
-                                            }`}
-                                    >
-                                        {name}
-                                    </a>
-                                </motion.li>
-                            ))}
-                        </motion.ul>
-
-                        {/* contact button */}
-                        <motion.div {...dropIn(0.8)} className="hidden lg:block">
-                            <a
-                                href="#contact"
-                                onClick={() => go("#contact")}
-                                className="group hidden items-center gap-2 rounded-full bg-gradient-to-b from-[#3a4150] to-[#0b0d12] px-6 py-3 text-[0.95rem] font-medium text-white transition hover:shadow-lg lg:inline-flex"
-                            >
-                                Contact
-                                <ArrowUpRight
-                                    size={17}
-                                    className="transition-transform group-hover:rotate-45"
-                                />
-                            </a>
-                        </motion.div>
-
-                        {/* mobile menu button */}
-                        <button
-                            type="button"
-                            aria-label="Open menu"
-                            aria-expanded={open}
-                            onClick={() => setOpen(true)}
-                            className={`flex h-11 w-11 items-center justify-center rounded-full text-gray-900 lg:hidden ${scrolled ? "bg-gray-100" : "bg-white"
-                                }`}
-                        >
-                            <Menu size={22} />
-                        </button>
-                    </nav>
-                </motion.header>
-
-                {/* mobile slide-in menu */}
-                <div
-                    className={`fixed inset-0 z-[60] transition-all duration-300 lg:hidden ${open ? "visible" : "invisible"
-                        }`}
-                >
-                    <div
-                        onClick={() => setOpen(false)}
-                        className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"
-                            }`}
-                    />
-                    <aside
-                        className={`absolute right-0 top-0 flex h-full w-72 flex-col gap-2 bg-white p-6 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"
-                            }`}
+                    {/* Logo: letters drop in one by one */}
+                    <motion.a
+                        href="#home"
+                        aria-label="Stackenzo IT Department"
+                        initial="hidden"
+                        animate="show"
+                        whileHover={{ scale: 1.04 }}
+                        className="flex flex-col"
                     >
-                        <button
-                            type="button"
-                            aria-label="Close menu"
-                            onClick={() => setOpen(false)}
-                            className="mb-4 self-end text-gray-900"
+                        <motion.span
+                            variants={word}
+                            className="text-2xl font-extrabold tracking-tight text-[#EB5C29]"
                         >
-                            <X size={26} />
-                        </button>
+                            {"Stackenzo".split("").map((letter, i) => (
+                                <motion.span key={i} variants={item} className="inline-block">
+                                    {letter}
+                                </motion.span>
+                            ))}
+                        </motion.span>
+                        <motion.span
+                            initial={{ opacity: 0, letterSpacing: "10px" }}
+                            animate={{ opacity: 1, letterSpacing: "4px" }}
+                            transition={{ delay: 0.7, duration: 0.6 }}
+                            className="whitespace-nowrap text-[9px] text-zinc-400"
+                        >
+                            IT DEPARTMENT
+                        </motion.span>
+                    </motion.a>
 
-                        {links.map(([name, href], i) => (
+                    {/* Desktop links */}
+                    <motion.div
+                        variants={list}
+                        initial="hidden"
+                        animate="show"
+                        onMouseLeave={() => setHovered(null)}
+                        className="hidden items-center gap-1 md:flex"
+                    >
+                        {LINKS.map(([label, href]) => (
                             <motion.a
-                                initial={false}
-                                animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
-                                transition={{ duration: 0.3, delay: open ? 0.15 + i * 0.07 : 0 }}
-                                key={href}
+                                key={label}
                                 href={href}
-                                onClick={() => go(href)}
-                                className={`rounded-full px-5 py-3 font-medium ${active === href
-                                    ? "bg-gradient-to-b from-[#4a90f5] to-[#2455c3] text-white"
-                                    : "text-gray-700 hover:bg-gray-100"
+                                variants={item}
+                                onMouseEnter={() => setHovered(href)}
+                                aria-current={active === href ? "location" : undefined}
+                                className={`relative px-3 py-2 text-sm transition-colors duration-300 hover:text-white ${active === href ? "text-[#EB5C29]" : "text-zinc-300"
                                     }`}
                             >
-                                {name}
+                                {hovered === href && (
+                                    <motion.span
+                                        layoutId="nav-hover"
+                                        className="absolute inset-0 rounded-full bg-white/10"
+                                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                    />
+                                )}
+                                <span className="relative">{label}</span>
+                                {active === href && (
+                                    <motion.span
+                                        layoutId="nav-active"
+                                        className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[#EB5C29]"
+                                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                                    />
+                                )}
                             </motion.a>
                         ))}
-                    </aside>
-                </div>
-            </div>
+                    </motion.div>
+
+                    <motion.a
+                        href="#contact"
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.8, type: "spring", stiffness: 260, damping: 18 }}
+                        whileHover={{ scale: 1.06 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border border-[#EB5C29]/50 px-5 py-3 text-sm transition-all duration-300 hover:bg-[#EB5C29] hover:border-[#EB5C29]
+
+                        before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full"
+                    >
+                        <span className="relative z-10 text-[0.8rem]">Let's talk</span>
+
+                        <ArrowUpRight
+                            size={17}
+                            strokeWidth={2}
+                            className="relative z-10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                        />
+                    </motion.a>
+                </nav>
+
+                {/* Mobile menu */}
+                <AnimatePresence>
+                    {open && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -12 }}
+                            className="mx-3 mt-2 flex flex-col rounded-2xl border border-white/10 bg-[#0B0B0D]/95 p-3 md:hidden"
+                        >
+                            {LINKS.map(([label, href], i) => (
+                                <motion.a
+                                    key={label}
+                                    href={href}
+                                    onClick={() => setOpen(false)}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: i * 0.05 }}
+                                    className={`rounded-lg px-4 py-3 text-sm ${active === href ? "bg-[#EB5C29]/10 text-[#EB5C29]" : "text-zinc-300"
+                                        }`}
+                                >
+                                    {label}
+                                </motion.a>
+                            ))}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </motion.header>
         </MotionConfig>
     );
 }

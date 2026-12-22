@@ -1,0 +1,108 @@
+.board {
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 18px;
+    background-color: rgb(11 11 13 / 0.82);
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.board-card {
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1d1a19, #100f11);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.board-card.is-active,
+button.board-card:hover {
+    border-color: #eb5c29;
+    box-shadow: 0 0 35px #eb5c2940, inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.core-card {
+    box-shadow: 0 25px 60px rgb(0 0 0 / 0.7), 0 0 80px #eb5c2920;
+}
+
+.led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #6b210d;
+}
+
+.is-active .led {
+    background: #eb5c29;
+    box-shadow: 0 0 14px #eb5c29;
+}
+
+.arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: #1d1a19;
+    color: #fff;
+    font-size: 20px;
+}
+
+.arrow:hover {
+    background: #eb5c29;
+}
+
+.wire {
+    stroke: rgb(255 255 255 / 0.14);
+    stroke-width: 3;
+    stroke-dasharray: 2 4;
+}
+
+.pulse {
+    stroke: #eb5c29;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 60 260;
+    filter: drop-shadow(0 0 6px #eb5c29);
+    animation: flow 2.4s linear infinite;
+}
+
+@keyframes flow {
+    from {
+        stroke-dashoffset: 320;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.slot {
+    border-radius: 8px;
+    background: #000;
+    border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.ticks {
+    width: 70px;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, #52525b 0 3px, transparent 3px 10px);
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+}
+
+.chips i {
+    width: 16px;
+    height: 42px;
+    border-radius: 3px;
+    background: #27272a;
+    border: 1px solid #3f3f46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pulse {
+        animation: none;
+    }
+}
