@@ -519,39 +519,188 @@ function ServiceOption({ service, active, autoPlay, onSelect }) {
   };
 
   return (
+    // <motion.div
+    //   variants={{ hidden: { opacity: 0, x: 60 }, show: { opacity: 1, x: 0 } }}
+    //   onPointerMove={handleMove}
+    //   onPointerLeave={() => { x.set(-300); y.set(-300); }}
+    //   whileHover={{ x: -6 }}
+    //   className={`group relative overflow-hidden rounded-2xl border transition-[border-color,box-shadow,background-color] duration-500 ${active
+    //     ? "border-[#EB5C29] bg-[#1A100C] shadow-[0_0_45px_rgba(235,92,41,0.35)]"
+    //     : "border-white/10 bg-white/[0.025] hover:border-[#EB5C29]/50"
+    //     }`}
+    // >
+    //   <motion.div aria-hidden="true" style={{ background: spotlight }} className="pointer-events-none absolute inset-0" />
+
+    //   {active && (
+    //     <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#EB5C29]/35 blur-3xl" />
+    //   )}
+
+    //   <button
+    //     type="button"
+    //     onClick={onSelect}
+    //     aria-expanded={active}
+    //     className="relative flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6"
+    //   >
+    //     <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-500 ${active ? "bg-[#EB5C29] text-white shadow-[0_0_22px_#EB5C29]" : "border border-white/15 text-white/50"
+    //       }`}>
+    //       {service.number}
+    //     </span>
+
+    //     <span className={`flex-1 text-base font-semibold text-[1rem] ${active ? "text-white" : "text-white/70 group-hover:text-white"}`}>
+    //       {service.title}
+    //     </span>
+
+    //     <motion.span animate={{ rotate: active ? 90 : 0 }} className="text-xl text-[#EB5C29]">
+
+    //     </motion.span>
+    //   </button>
+
+    //   <AnimatePresence initial={false}>
+    //     {active && (
+    //       <motion.div
+    //         initial={{ height: 0, opacity: 0 }}
+    //         animate={{ height: "auto", opacity: 1 }}
+    //         exit={{ height: 0, opacity: 0 }}
+    //         transition={{ duration: 0.4, ease: "easeInOut" }}
+    //         className="relative overflow-hidden"
+    //       >
+    //         <div className="px-4 pb-6 sm:px-6">
+    //           <p className="text-sm leading-7 text-white/65">{service.description}</p>
+
+    //           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    //             {service.features.map((feature, index) => (
+    //               <motion.div
+    //                 key={feature}
+    //                 initial={{ opacity: 0, x: 20 }}
+    //                 animate={{ opacity: 1, x: 0 }}
+    //                 transition={{ delay: 0.15 + index * 0.08 }}
+    //                 className="flex items-center gap-3"
+    //               >
+    //                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB5C29] shadow-[0_0_10px_2px_#EB5C29]" />
+    //                 <span className="text-sm text-white/80">{feature}</span>
+    //               </motion.div>
+    //             ))}
+    //           </div>
+    //         </div>
+    //       </motion.div>
+    //     )}
+    //   </AnimatePresence>
+
+    //   {/* time left before the next service */}
+    //   {active && autoPlay && (
+    //     <motion.span
+    //       aria-hidden="true"
+    //       initial={{ scaleX: 0 }}
+    //       animate={{ scaleX: 1 }}
+    //       transition={{ duration: AUTO_DELAY, ease: "linear" }}
+    //       className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-gradient-to-r from-[#EB5C29] to-[#FFB17C]"
+    //     />
+    //   )}
+    // </motion.div>
+
+
     <motion.div
       variants={{ hidden: { opacity: 0, x: 60 }, show: { opacity: 1, x: 0 } }}
       onPointerMove={handleMove}
       onPointerLeave={() => { x.set(-300); y.set(-300); }}
       whileHover={{ x: -6 }}
-      className={`group relative overflow-hidden rounded-2xl border transition-[border-color,box-shadow,background-color] duration-500 ${active
-        ? "border-[#EB5C29] bg-[#1A100C] shadow-[0_0_45px_rgba(235,92,41,0.35)]"
-        : "border-white/10 bg-white/[0.025] hover:border-[#EB5C29]/50"
+      className={`group relative overflow-hidden rounded-2xl border
+    transition-[border-color,box-shadow,background-color] duration-500
+    max-[1400px]:rounded-xl
+    max-[1280px]:rounded-lg
+    max-[768px]:rounded-xl
+    max-[430px]:rounded-lg
+    ${active
+          ? "border-[#EB5C29] bg-[#1A100C] shadow-[0_0_45px_rgba(235,92,41,0.35)]"
+          : "border-white/10 bg-white/[0.025] hover:border-[#EB5C29]/50"
         }`}
     >
-      <motion.div aria-hidden="true" style={{ background: spotlight }} className="pointer-events-none absolute inset-0" />
+      <motion.div
+        aria-hidden="true"
+        style={{ background: spotlight }}
+        className="pointer-events-none absolute inset-0"
+      />
 
       {active && (
-        <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#EB5C29]/35 blur-3xl" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#EB5C29]/35 blur-3xl
+        max-[1280px]:h-36 max-[1280px]:w-36
+        max-[992px]:h-32 max-[992px]:w-32
+        max-[580px]:h-24 max-[580px]:w-24"
+        />
       )}
 
       <button
         type="button"
         onClick={onSelect}
         aria-expanded={active}
-        className="relative flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6"
+        className="relative flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left
+      sm:gap-4 sm:px-6
+      max-[1400px]:gap-3 max-[1400px]:px-5 max-[1400px]:py-3.5
+      max-[1280px]:gap-2.5 max-[1280px]:px-4 max-[1280px]:py-3
+      max-[1200px]:gap-2 max-[1200px]:px-3.5
+      max-[1130px]:py-2.5
+      max-[1050px]:px-3
+      max-[992px]:gap-3 max-[992px]:px-4
+      max-[768px]:gap-2.5 max-[768px]:px-3.5
+      max-[580px]:gap-2 max-[580px]:px-3 max-[580px]:py-2.5
+      max-[480px]:px-2.5
+      max-[430px]:gap-2 max-[430px]:px-2.5 max-[430px]:py-2
+      max-[390px]:px-2
+      max-[360px]:gap-1.5
+      max-[320px]:px-2"
       >
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-500 ${active ? "bg-[#EB5C29] text-white shadow-[0_0_22px_#EB5C29]" : "border border-white/15 text-white/50"
-          }`}>
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-500
+        max-[1400px]:h-9 max-[1400px]:w-9 max-[1400px]:text-[11px]
+        max-[1280px]:h-8 max-[1280px]:w-8 max-[1280px]:text-[10px]
+        max-[1200px]:h-[30px] max-[1200px]:w-[30px]
+        max-[1130px]:h-7 max-[1130px]:w-7
+        max-[992px]:h-8 max-[992px]:w-8
+        max-[768px]:h-7 max-[768px]:w-7
+        max-[580px]:h-7 max-[580px]:w-7 max-[580px]:text-[9px]
+        max-[430px]:h-6 max-[430px]:w-6
+        max-[390px]:h-[22px] max-[390px]:w-[22px]
+        max-[360px]:h-5 max-[360px]:w-5
+        ${active
+              ? "bg-[#EB5C29] text-white shadow-[0_0_22px_#EB5C29]"
+              : "border border-white/15 text-white/50"
+            }`}
+        >
           {service.number}
         </span>
 
-        <span className={`flex-1 text-base font-semibold text-[1rem] ${active ? "text-white" : "text-white/70 group-hover:text-white"}`}>
+        <span
+          className={`flex-1 text-base font-semibold
+        max-[1400px]:text-[15px]
+        max-[1280px]:text-sm
+        max-[1200px]:text-[13px]
+        max-[1130px]:text-xs
+        max-[1050px]:text-[11px]
+        max-[992px]:text-sm
+        max-[768px]:text-[13px]
+        max-[580px]:text-xs
+        max-[480px]:text-[11px]
+        max-[430px]:text-[10px]
+        max-[390px]:text-[9px]
+        max-[360px]:text-[9px]
+        max-[320px]:text-[8px]
+        ${active ? "text-white" : "text-white/70 group-hover:text-white"}`}
+        >
           {service.title}
         </span>
 
-        <motion.span animate={{ rotate: active ? 90 : 0 }} className="text-xl text-[#EB5C29]">
-
+        <motion.span
+          animate={{ rotate: active ? 90 : 0 }}
+          className="shrink-0 text-xl text-[#EB5C29]
+        max-[1280px]:text-lg
+        max-[1130px]:text-base
+        max-[768px]:text-lg
+        max-[480px]:text-base
+        max-[390px]:text-sm"
+        >
+          {/* Your existing icon */}
         </motion.span>
       </button>
 
@@ -564,20 +713,69 @@ function ServiceOption({ service, active, autoPlay, onSelect }) {
             transition={{ duration: 0.4, ease: "easeInOut" }}
             className="relative overflow-hidden"
           >
-            <div className="px-4 pb-6 sm:px-6">
-              <p className="text-sm leading-7 text-white/65">{service.description}</p>
+            <div className="px-4 pb-6 sm:px-6
+          max-[1400px]:px-5 max-[1400px]:pb-5
+          max-[1280px]:px-4 max-[1280px]:pb-4
+          max-[1200px]:px-3.5
+          max-[1050px]:px-3
+          max-[992px]:px-4
+          max-[768px]:px-3.5
+          max-[580px]:px-3 max-[580px]:pb-3
+          max-[430px]:px-2.5 max-[430px]:pb-2.5
+          max-[390px]:px-2
+          max-[320px]:px-2"
+            >
+              <p className="text-sm leading-7 text-white/65
+            max-[1400px]:text-[13px] max-[1400px]:leading-6
+            max-[1280px]:text-xs max-[1280px]:leading-[1.6]
+            max-[1200px]:text-[11px]
+            max-[1130px]:text-[10px]
+            max-[992px]:text-xs
+            max-[768px]:text-[11px]
+            max-[580px]:text-[10px]
+            max-[430px]:text-[9px]
+            max-[390px]:text-[8px]
+            max-[320px]:text-[8px]"
+              >
+                {service.description}
+              </p>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2
+            max-[1400px]:mt-3 max-[1400px]:gap-2.5
+            max-[1280px]:mt-3 max-[1280px]:gap-2
+            max-[1130px]:mt-2.5
+            max-[768px]:gap-2
+            max-[580px]:mt-2
+            max-[430px]:gap-1.5"
+              >
                 {service.features.map((feature, index) => (
                   <motion.div
                     key={feature}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.15 + index * 0.08 }}
-                    className="flex items-center gap-3"
+                    className="flex items-center gap-3
+                  max-[1280px]:gap-2
+                  max-[768px]:gap-2
+                  max-[430px]:gap-1.5"
                   >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB5C29] shadow-[0_0_10px_2px_#EB5C29]" />
-                    <span className="text-sm text-white/80">{feature}</span>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB5C29] shadow-[0_0_10px_2px_#EB5C29]
+                  max-[1280px]:h-1 max-[1280px]:w-1
+                  max-[430px]:h-1 max-[430px]:w-1"
+                    />
+                    <span className="text-sm text-white/80
+                  max-[1400px]:text-[13px]
+                  max-[1280px]:text-xs
+                  max-[1200px]:text-[11px]
+                  max-[1130px]:text-[10px]
+                  max-[992px]:text-xs
+                  max-[768px]:text-[11px]
+                  max-[580px]:text-[10px]
+                  max-[430px]:text-[9px]
+                  max-[390px]:text-[8px]"
+                    >
+                      {feature}
+                    </span>
                   </motion.div>
                 ))}
               </div>
@@ -586,7 +784,6 @@ function ServiceOption({ service, active, autoPlay, onSelect }) {
         )}
       </AnimatePresence>
 
-      {/* time left before the next service */}
       {active && autoPlay && (
         <motion.span
           aria-hidden="true"
@@ -597,6 +794,7 @@ function ServiceOption({ service, active, autoPlay, onSelect }) {
         />
       )}
     </motion.div>
+
   );
 }
 
@@ -704,6 +902,7 @@ export default function ServicesSection() {
     //   </section>
     // </MotionConfig>
 
+
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
@@ -712,32 +911,39 @@ export default function ServicesSection() {
       relative isolate w-full overflow-visible
       bg-[#0B0B0D] text-white
 
-      px-3 py-12
-      min-[360px]:px-4
-      min-[390px]:px-5
-      min-[430px]:px-6
-      min-[480px]:px-7
-      min-[580px]:px-8
-      min-[768px]:px-8
-      min-[992px]:px-6
-      min-[1050px]:px-7
-      min-[1130px]:px-8
-      min-[1200px]:px-10
-      min-[1280px]:px-20
-    
-      min-[1400px]:px-14
-
-      min-[580px]:py-16
-      min-[768px]:py-20
-      min-[992px]:py-24
-      min-[1200px]:py-28
-      min-[1400px]:py-32
+      px-3 py-10
+      min-[360px]:px-3.5 min-[360px]:py-11
+      min-[390px]:px-4 min-[390px]:py-12
+      min-[430px]:px-5
+      min-[480px]:px-6 min-[480px]:py-14
+      min-[580px]:px-7 min-[580px]:py-16
+      min-[768px]:px-8 min-[768px]:py-18
+      min-[992px]:px-6 min-[992px]:py-20
+      min-[1050px]:px-7 min-[1050px]:py-22
+      min-[1130px]:px-8 min-[1130px]:py-24
+      min-[1200px]:px-9 min-[1200px]:py-26
+      min-[1280px]:px-20 min-[1280px]:py-28
+      min-[1400px]:px-14 min-[1400px]:py-32
     "
       >
         {/* Background effects */}
-        <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[clamp(220px,30vw,420px)] w-[clamp(220px,30vw,420px)] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+        <div className="
+      pointer-events-none absolute -left-40 top-20 -z-10
+      h-[clamp(180px,30vw,420px)]
+      w-[clamp(180px,30vw,420px)]
+      rounded-full bg-[#EB5C29]/10 blur-[100px]
+      min-[768px]:blur-[120px]
+      min-[1200px]:blur-[130px]
+    " />
 
-        <div className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-[clamp(220px,30vw,420px)] w-[clamp(220px,30vw,420px)] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+        <div className="
+      pointer-events-none absolute -right-40 bottom-10 -z-10
+      h-[clamp(180px,30vw,420px)]
+      w-[clamp(180px,30vw,420px)]
+      rounded-full bg-[#EB5C29]/10 blur-[100px]
+      min-[768px]:blur-[120px]
+      min-[1200px]:blur-[130px]
+    " />
 
         <div className="mx-auto w-full max-w-7xl">
 
@@ -748,43 +954,103 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="
-          mb-8 w-full max-w-3xl
-          min-[580px]:mb-10
-          min-[768px]:mb-12
+          mb-7 w-full max-w-3xl
+          min-[360px]:mb-8
+          min-[390px]:mb-9
+          min-[430px]:mb-10
+          min-[480px]:mb-11
+          min-[580px]:mb-12
+          min-[768px]:mb-13
           min-[992px]:mb-14
+          min-[1050px]:mb-14
+          min-[1130px]:mb-15
           min-[1200px]:mb-16
+          min-[1280px]:mb-17
+          min-[1400px]:mb-18
         "
           >
-            <div className="mb-4 flex items-center gap-3 min-[580px]:mb-5">
-              <span className="h-px w-8 bg-[#EB5C29] min-[580px]:w-10" />
+            {/* Label */}
+            <div className="
+          mb-3 flex items-center gap-2
+          min-[390px]:mb-3.5
+          min-[430px]:gap-2.5
+          min-[580px]:mb-4
+          min-[768px]:gap-3
+          min-[992px]:mb-5
+        ">
+              <span className="
+            h-px w-6 bg-[#EB5C29]
+            min-[360px]:w-7
+            min-[430px]:w-8
+            min-[580px]:w-9
+            min-[768px]:w-10
+          " />
 
               <span className="
-            text-[10px] font-semibold tracking-[0.25em]
+            text-[9px] font-semibold tracking-[0.18em]
             text-[#EB5C29]
-            min-[390px]:text-[11px]
-            min-[580px]:text-xs
-            min-[768px]:tracking-[0.35em]
+            min-[360px]:text-[9.5px]
+            min-[390px]:text-[10px]
+            min-[430px]:text-[10.5px]
+            min-[480px]:text-[11px]
+            min-[580px]:text-[11px]
+            min-[768px]:text-xs
+            min-[992px]:text-[11px]
+            min-[1050px]:text-[11px]
+            min-[1130px]:text-xs
+            min-[1200px]:text-xs
+            min-[1280px]:text-[13px]
+            min-[1400px]:text-sm
           ">
                 OUR CAPABILITIES
               </span>
             </div>
 
+            {/* Main Heading */}
             <h2 className="
-          text-[clamp(1.8rem,5vw,4.5rem)]
-          font-bold leading-[1.12] tracking-tight
+          text-[1.65rem] font-bold
+          leading-[1.12] tracking-[-0.04em]
+
+          min-[360px]:text-[1.75rem]
+          min-[390px]:text-[1.85rem]
+          min-[430px]:text-[2rem]
+          min-[480px]:text-[2.15rem]
+          min-[580px]:text-[2.4rem]
+          min-[768px]:text-[2.8rem]
+          min-[992px]:text-[2.6rem]
+          min-[1050px]:text-[2.75rem]
+          min-[1130px]:text-[2.9rem]
+          min-[1200px]:text-[3.1rem]
+          min-[1280px]:text-[3.4rem]
+          min-[1400px]:text-[4rem]
         ">
               Technology that
-              <span className="block bg-gradient-to-r from-[#EB5C29] to-[#FFB17C] bg-clip-text text-transparent">
+
+              <span className="
+            block bg-gradient-to-r from-[#EB5C29] to-[#FFB17C]
+            bg-clip-text text-transparent
+          ">
                 moves you forward.
               </span>
             </h2>
 
+            {/* Description */}
             <p className="
-          mt-4 max-w-xl
-          text-[clamp(0.8rem,1.3vw,1rem)]
-          leading-[1.7] text-white/55
-          min-[580px]:mt-5
-          min-[768px]:mt-6
+          mt-3 max-w-xl
+          text-[11px] leading-[1.65] text-white/55
+
+          min-[360px]:text-[11.5px]
+          min-[390px]:mt-3.5 min-[390px]:text-xs
+          min-[430px]:text-[12.5px]
+          min-[480px]:mt-4 min-[480px]:text-[13px]
+          min-[580px]:mt-5 min-[580px]:text-sm
+          min-[768px]:mt-5 min-[768px]:text-[15px]
+          min-[992px]:mt-5 min-[992px]:text-[13px]
+          min-[1050px]:text-[13px]
+          min-[1130px]:text-sm
+          min-[1200px]:mt-6 min-[1200px]:text-[15px]
+          min-[1280px]:text-base
+          min-[1400px]:text-base
         ">
               From digital experiences to intelligent systems, we
               engineer technology that transforms ideas into impact.
@@ -796,23 +1062,35 @@ export default function ServicesSection() {
             ref={gridRef}
             className="
           relative grid grid-cols-1 items-start
-          gap-5
+          gap-4
+
+          min-[360px]:gap-4
+          min-[390px]:gap-4
+          min-[430px]:gap-5
+          min-[480px]:gap-5
           min-[580px]:gap-6
           min-[768px]:gap-7
-          min-[992px]:grid-cols-2 min-[992px]:gap-6
-          min-[1050px]:gap-7
-          min-[1130px]:gap-8
-          min-[1200px]:gap-9
-          min-[1280px]:gap-10
+
+          min-[992px]:grid-cols-2 min-[992px]:gap-5
+          min-[1050px]:gap-5
+          min-[1130px]:gap-6
+          min-[1200px]:gap-7
+          min-[1280px]:gap-8
+          min-[1400px]:gap-10
         "
           >
 
             {/* Left Sticky Visual */}
             <div className="
           relative min-w-0
+
           min-[992px]:sticky
           min-[992px]:top-24
           min-[992px]:self-start
+
+          min-[1050px]:top-24
+          min-[1200px]:top-24
+          min-[1280px]:top-28
         ">
               <motion.div
                 style={{
@@ -832,11 +1110,21 @@ export default function ServicesSection() {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ staggerChildren: 0.1 }}
               className="
-            min-w-0
-            space-y-2
+            min-w-0 space-y-2
+
+            min-[360px]:space-y-2
+            min-[390px]:space-y-2
             min-[430px]:space-y-2.5
+            min-[480px]:space-y-2.5
             min-[580px]:space-y-3
-            min-[992px]:space-y-3
+            min-[768px]:space-y-3.5
+
+            min-[992px]:space-y-2.5
+            min-[1050px]:space-y-2.5
+            min-[1130px]:space-y-3
+            min-[1200px]:space-y-3
+            min-[1280px]:space-y-3.5
+            min-[1400px]:space-y-4
           "
             >
               {services.map((service) => (
@@ -854,5 +1142,6 @@ export default function ServicesSection() {
         </div>
       </section>
     </MotionConfig>
+
   );
 }

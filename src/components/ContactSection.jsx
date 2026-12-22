@@ -1507,7 +1507,7 @@ ${form.message}`
           min-[1050px]:text-[2.65rem]
           min-[1130px]:text-[2.6rem]
           min-[1200px]:text-[2.8rem]
-          min-[1280px]:text-[2.7rem]
+          min-[1280px]:text-[3.4rem]
           min-[1400px]:text-[3.5rem]
         ">
               Have an idea?
