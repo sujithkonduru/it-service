@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-// Change these to your own text
 const BADGE = "AI · SOFTWARE · INFRASTRUCTURE";
 const PREFIX = "We create";
 const WORDS = ["AI Products", "Smart Software", "Cloud Platforms", "Digital Futures"];

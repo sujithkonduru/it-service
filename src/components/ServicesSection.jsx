@@ -335,7 +335,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionTemplate, useMotionValue, useScroll, useTransform } from "motion/react";
 import ParticleUniverse from "./ParticleUniverse";
-import {ArrowRight} from 'lucide-react'
+
 const AUTO_DELAY = 10; // seconds
 
 const services = [
@@ -433,7 +433,7 @@ function ServiceVisual({ service }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8 }}
-      className="particle-visual relative isolate min-h-[280px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.015] sm:min-h-[420px] lg:min-h-[500px]"
+      className="particle-visual relative isolate min-h-[550px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.015] lg:min-h-[500px]"
     >
       {/* breathing light */}
       <motion.div
@@ -448,9 +448,9 @@ function ServiceVisual({ service }) {
       {/* rotating rings with orbiting dots */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
         {[
-          { size: "w-[104%]", duration: 18, turn: 360, style: "border-dashed border-[#EB5C29]/35" },
-          { size: "w-[104%]", duration: 28, turn: -360, style: "border-[#EB5C29]/20" },
-          { size: "w-[104%]", duration: 40, turn: 360, style: "border-white/10" },
+          { size: "w-[94%]", duration: 18, turn: 360, style: "border-dashed border-[#EB5C29]/35" },
+          { size: "w-[94%]", duration: 28, turn: -360, style: "border-[#EB5C29]/20" },
+          { size: "w-[94%]", duration: 40, turn: 360, style: "border-white/10" },
         ].map((ring) => (
           <motion.div
             key={ring.size}
@@ -551,7 +551,7 @@ function ServiceOption({ service, active, autoPlay, onSelect }) {
         </span>
 
         <motion.span animate={{ rotate: active ? 90 : 0 }} className="text-xl text-[#EB5C29]">
-          <ArrowRight />
+
         </motion.span>
       </button>
 
@@ -640,54 +640,204 @@ export default function ServicesSection() {
   }, [autoPlay, activeService]);
 
   return (
+    // <MotionConfig reducedMotion="user">
+    //   <section
+    //     ref={sectionRef}
+    //     id="services"
+    //     className="relative w-full isolate overflow-visible bg-[#0B0B0D] py-16 text-white sm:px-8 sm:py-24 lg:px-[10px] lg:py-32 xl:px-[10px]"
+    //   >
+    //     <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+    //     <div className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+
+    //     <div className="mx-auto max-w-7xl">
+    //       <motion.div
+    //         initial={{ opacity: 0, y: 40 }}
+    //         whileInView={{ opacity: 1, y: 0 }}
+    //         viewport={{ once: true }}
+    //         transition={{ duration: 0.7 }}
+    //         className="mb-10 max-w-3xl lg:mb-16"
+    //       >
+    //         <div className="mb-5 flex items-center gap-3">
+    //           <span className="h-px w-10 bg-[#EB5C29]" />
+    //           <span className="text-xs font-semibold tracking-[0.35em] text-[#EB5C29]">OUR CAPABILITIES</span>
+    //         </div>
+
+    //         <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
+    //           Technology that
+    //           <span className="block bg-gradient-to-r from-[#EB5C29] to-[#FFB17C] bg-clip-text text-transparent">
+    //             moves you forward.
+    //           </span>
+    //         </h2>
+
+    //         <p className="mt-6 max-w-xl text-base leading-7 text-white/55">
+    //           From digital experiences to intelligent systems, we
+    //           engineer technology that transforms ideas into impact.
+    //         </p>
+    //       </motion.div>
+
+    //       <div ref={gridRef} className="relative grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-10">
+    //         <div className="lg:sticky lg:top-24">
+    //           <motion.div style={{ scale: isDesktop ? visualScale : 1, marginBottom: isDesktop ? visualGap : 0, transformOrigin: "top center" }}>
+    //             <ServiceVisual service={activeService} />
+    //           </motion.div>
+    //         </div>
+
+    //         <motion.div
+    //           initial="hidden"
+    //           whileInView="show"
+    //           viewport={{ once: true, amount: 0.1 }}
+    //           transition={{ staggerChildren: 0.1 }}
+    //           className="space-y-3"
+    //         >
+    //           {services.map((service) => (
+    //             <ServiceOption
+    //               key={service.id}
+    //               service={service}
+    //               active={service.id === activeService.id}
+    //               autoPlay={autoPlay}
+    //               onSelect={() => setActiveService(service)}
+    //             />
+    //           ))}
+    //         </motion.div>
+    //       </div>
+    //     </div>
+    //   </section>
+    // </MotionConfig>
+
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
         id="services"
-        className="relative w-full isolate overflow-clip bg-[#0B0B0D] py-16 text-white sm:px-8 sm:py-24 lg:px-[10px] lg:py-32 xl:px-[10px]"
-      >
-        <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
-        <div className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+        className="
+      relative isolate w-full overflow-visible
+      bg-[#0B0B0D] text-white
 
-        <div className="mx-auto max-w-7xl">
+      px-3 py-12
+      min-[360px]:px-4
+      min-[390px]:px-5
+      min-[430px]:px-6
+      min-[480px]:px-7
+      min-[580px]:px-8
+      min-[768px]:px-8
+      min-[992px]:px-6
+      min-[1050px]:px-7
+      min-[1130px]:px-8
+      min-[1200px]:px-10
+      min-[1280px]:px-20
+    
+      min-[1400px]:px-14
+
+      min-[580px]:py-16
+      min-[768px]:py-20
+      min-[992px]:py-24
+      min-[1200px]:py-28
+      min-[1400px]:py-32
+    "
+      >
+        {/* Background effects */}
+        <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[clamp(220px,30vw,420px)] w-[clamp(220px,30vw,420px)] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+
+        <div className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-[clamp(220px,30vw,420px)] w-[clamp(220px,30vw,420px)] rounded-full bg-[#EB5C29]/10 blur-[130px]" />
+
+        <div className="mx-auto w-full max-w-7xl">
+
+          {/* Section Heading */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="mb-10 max-w-3xl lg:mb-16"
+            className="
+          mb-8 w-full max-w-3xl
+          min-[580px]:mb-10
+          min-[768px]:mb-12
+          min-[992px]:mb-14
+          min-[1200px]:mb-16
+        "
           >
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#EB5C29]" />
-              <span className="text-xs font-semibold tracking-[0.35em] text-[#EB5C29]">OUR CAPABILITIES</span>
+            <div className="mb-4 flex items-center gap-3 min-[580px]:mb-5">
+              <span className="h-px w-8 bg-[#EB5C29] min-[580px]:w-10" />
+
+              <span className="
+            text-[10px] font-semibold tracking-[0.25em]
+            text-[#EB5C29]
+            min-[390px]:text-[11px]
+            min-[580px]:text-xs
+            min-[768px]:tracking-[0.35em]
+          ">
+                OUR CAPABILITIES
+              </span>
             </div>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
+            <h2 className="
+          text-[clamp(1.8rem,5vw,4.5rem)]
+          font-bold leading-[1.12] tracking-tight
+        ">
               Technology that
               <span className="block bg-gradient-to-r from-[#EB5C29] to-[#FFB17C] bg-clip-text text-transparent">
                 moves you forward.
               </span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/55">
+            <p className="
+          mt-4 max-w-xl
+          text-[clamp(0.8rem,1.3vw,1rem)]
+          leading-[1.7] text-white/55
+          min-[580px]:mt-5
+          min-[768px]:mt-6
+        ">
               From digital experiences to intelligent systems, we
               engineer technology that transforms ideas into impact.
             </p>
           </motion.div>
 
-          <div ref={gridRef} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-10">
-            <div className="lg:sticky lg:top-24">
-              <motion.div style={{ scale: isDesktop ? visualScale : 1, marginBottom: isDesktop ? visualGap : 0, transformOrigin: "top center" }}>
+          {/* Services Grid */}
+          <div
+            ref={gridRef}
+            className="
+          relative grid grid-cols-1 items-start
+          gap-5
+          min-[580px]:gap-6
+          min-[768px]:gap-7
+          min-[992px]:grid-cols-2 min-[992px]:gap-6
+          min-[1050px]:gap-7
+          min-[1130px]:gap-8
+          min-[1200px]:gap-9
+          min-[1280px]:gap-10
+        "
+          >
+
+            {/* Left Sticky Visual */}
+            <div className="
+          relative min-w-0
+          min-[992px]:sticky
+          min-[992px]:top-24
+          min-[992px]:self-start
+        ">
+              <motion.div
+                style={{
+                  scale: isDesktop ? visualScale : 1,
+                  marginBottom: isDesktop ? visualGap : 0,
+                  transformOrigin: "top center",
+                }}
+              >
                 <ServiceVisual service={activeService} />
               </motion.div>
             </div>
 
+            {/* Right Service Options */}
             <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.1 }}
               transition={{ staggerChildren: 0.1 }}
-              className="space-y-3"
+              className="
+            min-w-0
+            space-y-2
+            min-[430px]:space-y-2.5
+            min-[580px]:space-y-3
+            min-[992px]:space-y-3
+          "
             >
               {services.map((service) => (
                 <ServiceOption
@@ -699,6 +849,7 @@ export default function ServicesSection() {
                 />
               ))}
             </motion.div>
+
           </div>
         </div>
       </section>
