@@ -30,6 +30,11 @@ import OurWorks from './components/New/OurWorks'
 import FAQS from './components/New/FAQS'
 import ServicesFilm from "./components/New/ServiceFilm";
 import ContactPage from "./components/New/ContactPage";
+import Clients from "./components/New/Clients";
+import OurProduct from './components/New/OurProduct'
+import LightBulb from "./components/New/LightBulb";
+import SectionServices from "./components/New/SectionServices";
+import Stackenzo from "./components/New/Stackenzo";
 // const TICKER = [
 //     "AI Products",
 //     "Custom Software",
@@ -714,8 +719,14 @@ function Home() {
     return (
         <main className="overflow-hidden">
             <Banner />
+            <LightBulb />
+            <SectionServices />
             <OurWorks />
+            <Clients />
+            <OurProduct />
+            <Stackenzo />
             <ServicesFilm />
+
             {/* <TechShowcase /> */}
             <FAQS />
             <ContactPage />

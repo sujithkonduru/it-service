@@ -42,7 +42,7 @@ function FAQS() {
             <MotionConfig reducedMotion="user">
                 <section className='w-full py-16 lg:py-20 px-4 sm:px-8 lg:px-[90px] flex justify-center items-center flex-col'>
                     <div className="flex justify-center items-center flex-col">
-                        <motion.div {...reveal()} className='flex items-center gap-2 py-2 px-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
+                        <motion.div {...reveal()} className='flex items-center gap-2 py-2 pr-3 pl-2 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
                             <div className='w-[35px] h-[35px] bg-gradient-to-r from-[#2B53B4] to-[#55B1FC] rounded-full flex justify-center items-center'>
                                 <Check className='w-4 h-4 text-white' strokeWidth={3} />
                             </div>

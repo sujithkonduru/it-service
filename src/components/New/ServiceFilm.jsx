@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Play, Pause, Maximize } from "lucide-react";
-import {  motion} from 'motion/react';
+// import { Play, Pause, Maximize } from "lucide-react";
+import { motion } from 'motion/react';
 // import { While } from "three/examples/jsm/transpiler/AST.js";
-import { Check} from 'lucide-react'
+import { Check } from 'lucide-react'
 
 
 const SECONDS = 4;     // length of each scene
@@ -240,7 +240,7 @@ export default function ServicesFilm() {
         <>
             <section className="w-full py-[80px] px-[70px]">
                 <div className="flex justify-center items-center flex-col">
-                    <motion.div {...reveal()} className='flex items-center gap-2 py-2 px-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
+                    <motion.div {...reveal()} className='flex items-center gap-2 py-2 pl-2 pr-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
                         <div className='w-[35px] h-[35px] bg-gradient-to-r from-[#2B53B4] to-[#55B1FC] rounded-full flex justify-center items-center'>
                             <Check className='w-4 h-4 text-white' strokeWidth={3} />
                         </div>
@@ -269,10 +269,10 @@ export default function ServicesFilm() {
                         <div className="h-1 overflow-hidden rounded-full bg-[#E8F0FC]">
                             <div ref={barRef} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-gradient-to-r from-[#2B53B4] to-[#55B1FC]" />
                         </div>
-                        <div className="mt-3 flex items-center justify-between gap-3">
-                            <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2B53B4] text-white">
+                        <div className="mt-3 flex items-center justify-center gap-3">
+                            {/* <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2B53B4] text-white">
                                 {playing ? <Pause size={18} /> : <Play size={18} />}
-                            </button>
+                            </button> */}
                             <div className="flex flex-wrap justify-center">
                                 {scenes.map((s, i) => (
                                     <button key={s.title} type="button" onClick={() => go(i)} aria-label={s.title} aria-current={i === index} className="cursor-pointer p-1 sm:p-2">
@@ -280,14 +280,14 @@ export default function ServicesFilm() {
                                     </button>
                                 ))}
                             </div>
-                            <button
+                            {/* <button
                                 type="button"
                                 aria-label="Full screen"
                                 onClick={() => (document.fullscreenElement ? document.exitFullscreen() : pageRef.current.requestFullscreen?.())}
                                 className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E8F0FC] text-[#2B53B4]"
                             >
                                 <Maximize size={18} />
-                            </button>
+                            </button> */}
                         </div>
                     </div>
                 </main>

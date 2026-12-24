@@ -57,7 +57,7 @@ export default function ContactPage() {
                 <div className="mx-auto">
                     {/* heading */}
                     <div className='flex flex-col items-center'>
-                        <motion.div {...reveal()} className='flex items-center gap-2 py-2 px-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
+                        <motion.div {...reveal()} className='flex items-center gap-2 py-2 pl-2 pr-3 bg-[#E8F0FC] rounded-full text-[0.9rem] font-semibold'>
                             <div className='w-[35px] h-[35px] bg-gradient-to-r from-[#2B53B4] to-[#55B1FC] rounded-full flex justify-center items-center'>
                                 <Check className='w-4 h-4 text-white' strokeWidth={3} />
                             </div>
