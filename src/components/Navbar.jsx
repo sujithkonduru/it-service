@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import logo1 from "../assets/navbar/logo1.png";
-import logo2 from "../assets/navbar/logo2.png";
+import logo1 from "../assets/navbar/logos1.png";
+import logo2 from "../assets/navbar/logos2.png";
 
 const links = [
     ["Home", "#home"],
@@ -194,7 +194,7 @@ export default function Navbar() {
                     initial={{ y: -100 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className={`fixed inset-x-0 top-0 z-50 py-3 transition-all duration-300 ${scrolled ? "bg-white shadow-md" : "bg-transparent"
+                    className={`fixed inset-x-0 top-0 z-50 flex h-[84px] items-center transition-all duration-300 ${scrolled ? "bg-white shadow-md" : "bg-transparent"
                         }`}
                 >
                     <nav className="mx-auto flex w-full items-center justify-between px-4 lg:w-[95%] lg:px-0">
@@ -205,20 +205,20 @@ export default function Navbar() {
                             onClick={(e) => go(e, "#home")}
                             className="flex shrink-0 items-center gap-3"
                         >
-                            <span className="flex h-11 w-11 items-center justify-center rounded-full">
+                            <span className="flex h-[80px] w-[80px] lg:h-[180px] lg:w-[160px] items-center justify-center rounded-full">
                                 <img
-                                    className="h-11 w-11 object-contain"
+                                    className="h-[100%] w-[100%] object-contain"
                                     src={scrolled ? logo2 : logo1}
                                     alt="Stackenzo"
                                 />
                             </span>
 
-                            <span
+                            {/* <span
                                 className={`text-lg font-semibold tracking-tight transition-colors ${scrolled ? "text-gray-900" : "text-white"
                                     }`}
                             >
                                 STACKENZO IT
-                            </span>
+                            </span> */}
                         </motion.a>
 
                         {/* Desktop navigation */}
@@ -260,8 +260,8 @@ export default function Navbar() {
                                         href={href}
                                         onClick={(e) => go(e, href)}
                                         className={`relative z-10 block rounded-full px-7 py-2.5 text-[0.95rem] font-medium transition-colors duration-300 ${active === href
-                                                ? "text-white"
-                                                : "text-gray-700 hover:text-[#2f6fe4]"
+                                            ? "text-white"
+                                            : "text-gray-700 hover:text-[#2f6fe4]"
                                             }`}
                                     >
                                         {name}
@@ -339,8 +339,8 @@ export default function Navbar() {
                                     delay: open ? 0.15 + i * 0.07 : 0,
                                 }}
                                 className={`rounded-full px-5 py-3 font-medium ${active === href
-                                        ? "bg-gradient-to-b from-[#4a90f5] to-[#2455c3] text-white"
-                                        : "text-gray-700 hover:bg-gray-100"
+                                    ? "bg-gradient-to-b from-[#4a90f5] to-[#2455c3] text-white"
+                                    : "text-gray-700 hover:bg-gray-100"
                                     }`}
                             >
                                 {name}

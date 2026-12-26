@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionTemplate, useMotionValue } from "motion/react";
 import { Check } from "lucide-react";
-import ServiceCore from "../ServiceCore";
+import ParticleUniverseServices from "../ParticleUniverse";
 
 const AUTO_DELAY = 10; // seconds
-
-// which 3D shape each service shows (position in SHAPES inside ServiceCore)
-const SHAPE = { website: 3, mobile: 4, iot: 2, network: 0, ai: 1, custom: 5 };
 
 const services = [
     {
@@ -72,7 +69,7 @@ function ServiceVisual({ service }) {
             />
 
             <div className="absolute inset-0">
-                <ServiceCore active={SHAPE[service.id]} />
+                <ParticleUniverseServices formation={service.id} />
             </div>
 
             {/* rotating rings with orbiting dots */}

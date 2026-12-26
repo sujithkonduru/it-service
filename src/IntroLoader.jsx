@@ -6,7 +6,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-import logo from './assets/navbar/logo2.png'
+import logo from './assets/navbar/logos2.png'
 const DURATION = 2000;
 
 export default function IntroLoader() {
